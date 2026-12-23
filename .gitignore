@@ -42,3 +42,7 @@ next-env.d.ts
 
 # outils locaux
 /.claude/
+
+# documents de prospection (hors site)
+/presentation/
+/demo-comes/
