@@ -16,7 +16,9 @@ export const REGLAGES = {
   intro:
     "Importateur et distributeur d'équipements de finition, d'ameublement et d'énergie pour le bâtiment et les réseaux électriques.",
   /** Numéro WhatsApp : indicatif + numéro, chiffres seulement. */
-  whatsapp: "22370187676",
+  whatsapp: "22370187373",
+  /** Numéro WhatsApp affiché. */
+  whatsappAffiche: "+223 70 18 73 73",
   telephone: "+223 70 18 76 76",
   telephonesFixes: ["+223 20 22 32 45", "+223 20 22 32 86"],
   email: "info@groupecomes.com",

@@ -7,7 +7,7 @@ import { IcoFacebook, IcoHorloge, IcoLieu, IcoMail, IcoTel } from "@/components/
 
 export const metadata: Metadata = {
   title: "Contact et adresse",
-  description: `Contactez ${REGLAGES.nom} : ${REGLAGES.adresse.ligne1}, ${REGLAGES.adresse.ligne2}, Bamako. Téléphone et WhatsApp ${REGLAGES.telephone}.`,
+  description: `Contactez ${REGLAGES.nom} : ${REGLAGES.adresse.ligne1}, ${REGLAGES.adresse.ligne2}, Bamako. Téléphone ${REGLAGES.telephone}, WhatsApp ${REGLAGES.whatsappAffiche}.`,
 };
 
 export default function Contact() {
@@ -20,8 +20,9 @@ export default function Contact() {
         <h1>Nous trouver à Bamako</h1>
         <ul className="infos">
           <li><IcoLieu className="ico" /><span><b>Adresse</b>{a.ligne1}<br />{a.ligne2}, {a.ville}</span></li>
-          <li><IcoTel className="ico" /><span><b>Téléphone et WhatsApp</b><a href={tel(REGLAGES.telephone)}>{REGLAGES.telephone}</a><br />
+          <li><IcoTel className="ico" /><span><b>Téléphone</b><a href={tel(REGLAGES.telephone)}>{REGLAGES.telephone}</a><br />
             {REGLAGES.telephonesFixes.map((t, i) => <span key={t}>{i > 0 && " · "}<a href={tel(t)}>{t}</a></span>)}</span></li>
+          <li><IcoTel className="ico" /><span><b>WhatsApp</b><a href={`https://wa.me/${REGLAGES.whatsapp}`} target="_blank" rel="noopener noreferrer">{REGLAGES.whatsappAffiche}</a></span></li>
           <li><IcoMail className="ico" /><span><b>E-mail</b><a href={`mailto:${REGLAGES.email}`}>{REGLAGES.email}</a></span></li>
           <li><IcoHorloge className="ico" /><span><b>Horaires</b>{REGLAGES.horaires}</span></li>
           <li><IcoFacebook className="ico" /><span><b>Facebook</b><a href={REGLAGES.facebook} target="_blank" rel="noopener noreferrer">Groupe CO.M.ES · {REGLAGES.abonnesFacebook} abonnés</a></span></li>
