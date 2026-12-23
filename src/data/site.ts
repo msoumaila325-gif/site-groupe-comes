@@ -29,7 +29,7 @@ export const REGLAGES = {
   horaires: "Lundi au samedi, 8 h – 18 h (à confirmer)",
   facebook: "https://www.facebook.com/p/Groupe-COMES-100057176300937/",
   abonnesFacebook: "19 000",
-  creation: 2005,
+  creation: 1992,
   /** Année affichée (copyright, années d'activité). */
   annee: 2026,
   pdg: "Abdoulaye Alidji Maïga",
