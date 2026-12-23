@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Site Groupe CO.M.ES (maquette de démonstration)
 
-## Getting Started
+> **Maquette non officielle**, préparée pour être présentée à Groupe CO.M.ES (Bamako, Mali).
+> Les photos sont provisoires (licences libres, crédits en bas du site).
+> Tant que `demo: true`, le site affiche un bandeau et **Google ne l'indexe pas**.
 
-First, run the development server:
+Site en **Next.js + TypeScript** : accueil animé, deux espaces (Particuliers / Professionnels),
+catalogue filtrable, recherche, fiches produit, « Ma liste » envoyée sur WhatsApp,
+formulaire de devis (WhatsApp ou e-mail), pages Le groupe et Contact, référencement complet
+(titres, descriptions, données structurées Google, sitemap, robots).
+
+## Modifier le contenu
+
+**Tout le contenu est dans un seul fichier : [`src/data/site.ts`](src/data/site.ts).**
+
+- `REGLAGES` : nom, téléphone, WhatsApp, e-mail, adresse, horaires, Facebook, mode démo.
+- `CATEGORIES` : les rayons (particuliers ou professionnels).
+- `PRODUITS` : ajouter un produit = copier un bloc `{ id, nom, categorie, … }` et changer les valeurs.
+- `UNE` : les grandes photos qui défilent sur l'accueil.
+- `REALISATIONS` : les références de l'espace professionnels.
+
+Photos : déposez-les dans `public/images/` puis indiquez leur chemin dans `site.ts`
+(par exemple `"/images/produits/chambre-elegance.jpg"`).
+
+**Couleurs** : en haut de [`src/app/globals.css`](src/app/globals.css) (`--bleu`, `--or`…).
+**Logo** : remplacer `public/images/logo/logo.svg` (ou mettre un `logo.png` et changer le chemin dans `EnTete.tsx` et `PiedDePage.tsx`).
+
+## Lancer en local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Puis ouvrir http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Mettre en ligne (Vercel)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Importer ce dépôt sur vercel.com (New Project → Import Git Repository), sans réglage particulier.
 
-## Learn More
+## Le jour du lancement officiel
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Dans `src/data/site.ts`, passer `demo: false` (le bandeau disparaît, Google peut indexer).
+2. Brancher le nom de domaine sur Vercel et définir `NEXT_PUBLIC_SITE_URL` (ex. `https://www.groupecomes.com`).
+3. Remplacer les photos provisoires par les vraies photos de l'entreprise, et vérifier les infos marquées « à confirmer ».

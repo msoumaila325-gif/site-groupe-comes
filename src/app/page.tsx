@@ -1,69 +1,99 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
+import { ATOUTS, CATEGORIES, PRODUITS, REGLAGES, categoriesDe, produitsDe } from "@/data/site";
+import Diaporama from "@/components/Diaporama";
+import CarteProduit from "@/components/CarteProduit";
+import Photo from "@/components/Photo";
+import Question from "@/components/Question";
+import { ICONES_CATEGORIE, IcoFacebook, IcoFleche } from "@/components/Icones";
 
-export default function Home() {
+export default function Accueil() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <h1 className="cache">{REGLAGES.nom}, finitions, ameublement et énergie à Bamako</h1>
+      <Diaporama />
+
+      <section className="large portes" aria-label="Choisissez votre espace">
+        <Link href="/particuliers" className="porte" data-entree>
+          <Photo src="/images/web/chambre-1.jpg" alt="" sizes="(max-width: 900px) 100vw, 50vw" />
+          <div><p className="sur">Particuliers</p><h2>J&apos;aménage ma maison</h2><p>Chambres, salons, carrelage et finitions. Prix sur WhatsApp, à voir au showroom.</p><span className="btn btn-or">Entrer<IcoFleche className="ico" /></span></div>
+        </Link>
+        <Link href="/professionnels" className="porte pro" data-entree>
+          <Photo src="/images/web/transfo-1.jpg" alt="" sizes="(max-width: 900px) 100vw, 50vw" />
+          <div><p className="sur">Professionnels et institutions</p><h2>J&apos;équipe un projet</h2><p>Transformateurs, sécurité incendie, mobilier de bureau et fournitures de chantier. Devis rapide.</p><span className="btn btn-or">Entrer<IcoFleche className="ico" /></span></div>
+        </Link>
+      </section>
+
+      <section className="atouts"><ul className="large">
+        {ATOUTS.map((a) => <li key={a.titre} data-entree><b>{a.titre}</b><span>{a.texte}</span></li>)}
+      </ul></section>
+
+      <section className="large bande">
+        <div className="tete" data-entree><div><p className="sur">Nos rayons</p><h2>Tout pour la maison, le bâtiment et l&apos;énergie</h2></div>
+          <Link className="lien-fin" href="/catalogue">Tout le catalogue<IcoFleche className="ico" /></Link></div>
+        <div className="rayons">
+          {[...categoriesDe("particuliers"), ...categoriesDe("professionnels")].map((c) => {
+            const I = ICONES_CATEGORIE[c.id];
+            return (
+              <Link key={c.id} href={`/catalogue/${c.id}`} className="rayon-carte" data-entree>
+                <Photo src={c.image} alt="" sizes="(max-width: 600px) 50vw, 25vw" />
+                <span className="rayon-nom">{I && <I className="ico" />}{c.nom}<small>{produitsDe(c.id).length} produits</small></span>
+              </Link>
+            );
+          })}
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="large bande">
+        <div className="tete" data-entree><div><p className="sur">Nouveautés</p><h2>Les derniers arrivages</h2></div>
+          <Link className="lien-fin" href="/catalogue">Voir tout<IcoFleche className="ico" /></Link></div>
+        <div className="grille">{PRODUITS.filter((p) => p.nouveau).map((p) => <CarteProduit key={p.id} p={p} />)}</div>
+      </section>
+
+      <section className="energie">
+        <Photo src="/images/web/transfo-1.jpg" alt="Transformateur électrique" sizes="100vw" />
+        <div className="large energie-texte" data-entree>
+          <p className="sur">Énergie et réseaux électriques</p>
+          <h2>Représentant de TEK Transformator au Mali</h2>
+          <p>Transformateurs de distribution, cellules, tableaux et câbles pour les sociétés d&apos;électricité, l&apos;industrie et les grands bâtiments. Documentation technique fournie pour vos dossiers d&apos;appel d&apos;offres.</p>
+          <div className="actions"><Link className="btn btn-or" href="/catalogue/energie">Voir l&apos;énergie<IcoFleche className="ico" /></Link><Link className="btn btn-clair" href="/professionnels#devis">Demander un devis</Link></div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="large showroom bande">
+        <div className="showroom-photo" data-entree><Photo src="/images/web/showroom.jpg" alt="Showroom de meubles" sizes="(max-width: 900px) 100vw, 50vw" /></div>
+        <div data-entree>
+          <p className="sur">Le showroom</p>
+          <h2>Venez voir et toucher avant d&apos;acheter</h2>
+          <p>Nos ensembles sont exposés dans notre immeuble de {REGLAGES.adresse.ligne2}, à {REGLAGES.adresse.ville}.</p>
+          <ol className="etapes">
+            <li><b>1</b>Repérez un produit ici ou sur notre page Facebook.</li>
+            <li><b>2</b>Touchez le cœur pour le garder dans votre liste.</li>
+            <li><b>3</b>Envoyez la liste sur WhatsApp : prix et disponibilité.</li>
+            <li><b>4</b>Passez au showroom ou faites-vous livrer.</li>
+          </ol>
+          <Link className="btn btn-bleu" href="/contact">Adresse et horaires<IcoFleche className="ico" /></Link>
+        </div>
+      </section>
+
+      <section className="chiffres"><div className="large">
+        {[[`${REGLAGES.annee - REGLAGES.creation} ans`, "d'activité au Mali"], [`${PRODUITS.length}+`, "produits en catalogue"], [String(CATEGORIES.length), "rayons spécialisés"], [REGLAGES.abonnesFacebook, "abonnés Facebook"]].map(([n, t]) => (
+          <div key={t} data-entree><b>{n}</b><span>{t}</span></div>
+        ))}
+      </div></section>
+
+      <section className="large bande double">
+        <div className="facebook" data-entree>
+          <IcoFacebook className="ico-fb" />
+          <h2>Nos arrivages, chaque semaine sur Facebook</h2>
+          <p>Plus de {REGLAGES.abonnesFacebook} personnes suivent nos nouveautés en vidéo.</p>
+          <a className="btn btn-bleu" href={REGLAGES.facebook} target="_blank" rel="noopener noreferrer">Voir la page Facebook</a>
+        </div>
+        <div className="parler" data-entree>
+          <h2>Une question&nbsp;?</h2>
+          <p>Écrivez-la ici : elle s&apos;ouvre directement dans WhatsApp.</p>
+          <Question />
+        </div>
+      </section>
+    </>
   );
 }
