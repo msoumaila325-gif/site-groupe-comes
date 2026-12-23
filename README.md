@@ -23,7 +23,7 @@ Photos : déposez-les dans `public/images/` puis indiquez leur chemin dans `site
 (par exemple `"/images/produits/chambre-elegance.jpg"`).
 
 **Couleurs** : en haut de [`src/app/globals.css`](src/app/globals.css) (`--bleu`, `--or`…).
-**Logo** : remplacer `public/images/logo/logo.svg` (ou mettre un `logo.png` et changer le chemin dans `EnTete.tsx` et `PiedDePage.tsx`).
+**Logo** : `public/images/logo/` (`embleme.png` dans l'en-tête, `logo-complet.png` en bas de page, `favicon.png` pour l'onglet). Couleurs du site relevées sur le logo : vert `#127C4B` et ocre `#C26131`.
 
 ## Lancer en local
 

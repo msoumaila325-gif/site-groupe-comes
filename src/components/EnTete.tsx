@@ -44,7 +44,7 @@ export default function EnTete() {
     <header className="entete">
       <div className="large barre">
         <Link href="/" className="marque" aria-label={`${REGLAGES.nom}, accueil`}>
-          <Image src="/images/logo/logo.svg" alt="" width={46} height={46} priority />
+          <Image src="/images/logo/embleme.png" alt="" width={84} height={50} priority />
           <span><b>{REGLAGES.nom}</b><small>{REGLAGES.nomLong}</small></span>
         </Link>
 

@@ -22,9 +22,9 @@ export const metadata: Metadata = {
   // Site de démonstration : Google ne doit pas l'indexer. Passer REGLAGES.demo à false au lancement.
   robots: REGLAGES.demo ? { index: false, follow: false } : { index: true, follow: true },
   openGraph: { type: "website", locale: "fr_FR", siteName: REGLAGES.nom, title: `${REGLAGES.nom} : finitions, ameublement et énergie à Bamako`, description, images: ["/images/web/hero-chambre.jpg"] },
-  icons: { icon: "/images/logo/logo.svg" },
+  icons: { icon: "/images/logo/favicon.png", apple: "/images/logo/favicon.png" },
 };
-export const viewport: Viewport = { themeColor: "#0f2a44" };
+export const viewport: Viewport = { themeColor: "#127c4b" };
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -33,7 +33,7 @@ const jsonLd = {
   alternateName: REGLAGES.nomLong,
   description: REGLAGES.intro,
   url: REGLAGES.url,
-  logo: `${REGLAGES.url}/images/logo/logo.svg`,
+  logo: `${REGLAGES.url}/images/logo/logo-complet.png`,
   foundingDate: String(REGLAGES.creation),
   telephone: REGLAGES.telephone.replace(/\s/g, ""),
   email: REGLAGES.email,

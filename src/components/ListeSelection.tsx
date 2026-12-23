@@ -10,7 +10,7 @@ export default function ListeSelection() {
   const { ids, retirer, vider } = useSelection();
   if (!ids.length) return (
     <div className="vide"><h2>Votre liste est vide</h2><p>Touchez le cœur d&apos;un produit pour l&apos;ajouter ici, puis envoyez la liste sur WhatsApp en une fois.</p>
-      <Link className="btn btn-or" href="/catalogue">Voir le catalogue</Link></div>
+      <Link className="btn btn-ocre" href="/catalogue">Voir le catalogue</Link></div>
   );
   return (
     <div className="choisis">

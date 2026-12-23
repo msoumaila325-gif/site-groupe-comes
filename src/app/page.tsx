@@ -15,11 +15,11 @@ export default function Accueil() {
       <section className="large portes" aria-label="Choisissez votre espace">
         <Link href="/particuliers" className="porte" data-entree>
           <Photo src="/images/web/chambre-1.jpg" alt="" sizes="(max-width: 900px) 100vw, 50vw" />
-          <div><p className="sur">Particuliers</p><h2>J&apos;aménage ma maison</h2><p>Chambres, salons, carrelage et finitions. Prix sur WhatsApp, à voir au showroom.</p><span className="btn btn-or">Entrer<IcoFleche className="ico" /></span></div>
+          <div><p className="sur">Particuliers</p><h2>J&apos;aménage ma maison</h2><p>Chambres, salons, carrelage et finitions. Prix sur WhatsApp, à voir au showroom.</p><span className="btn btn-ocre">Entrer<IcoFleche className="ico" /></span></div>
         </Link>
         <Link href="/professionnels" className="porte pro" data-entree>
           <Photo src="/images/web/transfo-1.jpg" alt="" sizes="(max-width: 900px) 100vw, 50vw" />
-          <div><p className="sur">Professionnels et institutions</p><h2>J&apos;équipe un projet</h2><p>Transformateurs, sécurité incendie, mobilier de bureau et fournitures de chantier. Devis rapide.</p><span className="btn btn-or">Entrer<IcoFleche className="ico" /></span></div>
+          <div><p className="sur">Professionnels et institutions</p><h2>J&apos;équipe un projet</h2><p>Transformateurs, sécurité incendie, mobilier de bureau et fournitures de chantier. Devis rapide.</p><span className="btn btn-ocre">Entrer<IcoFleche className="ico" /></span></div>
         </Link>
       </section>
 
@@ -55,7 +55,7 @@ export default function Accueil() {
           <p className="sur">Énergie et réseaux électriques</p>
           <h2>Représentant de TEK Transformator au Mali</h2>
           <p>Transformateurs de distribution, cellules, tableaux et câbles pour les sociétés d&apos;électricité, l&apos;industrie et les grands bâtiments. Documentation technique fournie pour vos dossiers d&apos;appel d&apos;offres.</p>
-          <div className="actions"><Link className="btn btn-or" href="/catalogue/energie">Voir l&apos;énergie<IcoFleche className="ico" /></Link><Link className="btn btn-clair" href="/professionnels#devis">Demander un devis</Link></div>
+          <div className="actions"><Link className="btn btn-ocre" href="/catalogue/energie">Voir l&apos;énergie<IcoFleche className="ico" /></Link><Link className="btn btn-clair" href="/professionnels#devis">Demander un devis</Link></div>
         </div>
       </section>
 
@@ -71,7 +71,7 @@ export default function Accueil() {
             <li><b>3</b>Envoyez la liste sur WhatsApp : prix et disponibilité.</li>
             <li><b>4</b>Passez au showroom ou faites-vous livrer.</li>
           </ol>
-          <Link className="btn btn-bleu" href="/contact">Adresse et horaires<IcoFleche className="ico" /></Link>
+          <Link className="btn btn-vert" href="/contact">Adresse et horaires<IcoFleche className="ico" /></Link>
         </div>
       </section>
 
@@ -86,7 +86,7 @@ export default function Accueil() {
           <IcoFacebook className="ico-fb" />
           <h2>Nos arrivages, chaque semaine sur Facebook</h2>
           <p>Plus de {REGLAGES.abonnesFacebook} personnes suivent nos nouveautés en vidéo.</p>
-          <a className="btn btn-bleu" href={REGLAGES.facebook} target="_blank" rel="noopener noreferrer">Voir la page Facebook</a>
+          <a className="btn btn-vert" href={REGLAGES.facebook} target="_blank" rel="noopener noreferrer">Voir la page Facebook</a>
         </div>
         <div className="parler" data-entree>
           <h2>Une question&nbsp;?</h2>

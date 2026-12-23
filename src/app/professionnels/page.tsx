@@ -17,7 +17,7 @@ export default function Professionnels() {
         <Photo src="/images/web/hero-energie.jpg" alt="" priority />
         <div className="large" data-entree><p className="sur">Espace professionnels et institutions</p><h1>Fournisseur d&apos;équipements pour les projets au Mali</h1>
           <p>Entreprises du BTP, sociétés d&apos;électricité, ONG et administrations : le matériel, la documentation et les devis dont vous avez besoin.</p>
-          <a className="btn btn-or" href="#devis">Demander un devis<IcoFleche className="ico" /></a></div>
+          <a className="btn btn-ocre" href="#devis">Demander un devis<IcoFleche className="ico" /></a></div>
       </section>
 
       <section className="large bande">

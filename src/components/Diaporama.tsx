@@ -28,7 +28,7 @@ export default function Diaporama() {
             <p className="sur">{u.sur}</p>
             <h2>{u.titre}</h2>
             <p>{u.texte}</p>
-            <Link className="btn btn-or" href={u.lien} tabIndex={n === i ? 0 : -1}>{u.bouton}<IcoFleche className="ico" /></Link>
+            <Link className="btn btn-ocre" href={u.lien} tabIndex={n === i ? 0 : -1}>{u.bouton}<IcoFleche className="ico" /></Link>
           </div>
         </div>
       ))}

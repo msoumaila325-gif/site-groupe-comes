@@ -9,7 +9,7 @@ export default function PiedDePage() {
     <footer className="pied">
       <div className="large pied-grille">
         <div>
-          <Image src="/images/logo/logo.svg" alt={`Logo ${REGLAGES.nom}`} width={64} height={64} />
+          <Image className="pied-logo" src="/images/logo/logo-complet.png" alt={`Logo ${REGLAGES.nom}`} width={190} height={153} />
           <p>{REGLAGES.intro}</p>
           <a className="fb" href={REGLAGES.facebook} target="_blank" rel="noopener noreferrer">Suivez-nous sur Facebook · {REGLAGES.abonnesFacebook} abonnés</a>
         </div>
